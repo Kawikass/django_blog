@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>О проекте</title>
+    </head>
+    <body>
+        <h1>{{ project_name }}</h1>
+        <p>Автор: {{ author_name }}</p>
+        <h2>Технологии</h2>
+        <p>Бэкенд: {{ tecnologies.backend }}</p>
+        <p>Настройки: {{ tecnolohies.config }}</p>
+        <p>Шаблоны: {{ technolohies.templates }}</p>
+        <h2>Цели</h2>
+        <p>Первая цель: {{ goals.0 }}</p>
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/about/">О проекте</a>
+        </nav>
+    </body>
