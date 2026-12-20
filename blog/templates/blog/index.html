@@ -1,21 +1,32 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
-    <head>
-        <meta charset="UTF-8">
-        <title>{{ title }}</title>
-    </head>
-    <body>
-        <h1>{{ title }}</h1>
-        <p>{{ description }}</p>
-        <p>Записей в блоге: {{ post_count }}</p>
-        <h2>Автор</h2>
-        <p>Имя: {{ authore.name }}</p>
-        <p>Роль: {{ author.role }}</p>
-        <h2>Теги</h2>
-        <p>Первый тег: {{ tags.0 }}</p>
-        <nav>
-            <a href="/"></a>
-            <a href="/about/">О проекте</a>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
+</head>
+<body>
+    <main class="container">
+        <nav class="nav">
+            <div class="nav__links">
+                <a href="{% url 'home' %}">Главная</a>
+                <a href="{% url 'post_list' %}">Публикации</a>
+                <a href="{% url 'about' %}">О проекте</a>
+            </div>
         </nav>
-    </body>
+
+        <section class="hero">
+            <h1>{{ title }}</h1>
+            <p>{{ description }}</p>
+            <p>Записей в блоге: {{ post_count }}</p>
+            <h2>Автор</h2>
+            <p>Имя: {{ author.name }}</p>
+            <p>Роль: {{ author.role }}</p>
+            <h2>Теги</h2>
+            <p>Первый тег: {{ tags.0 }}</p>
+        </section>
+    </main>
+</body>
 </html>
