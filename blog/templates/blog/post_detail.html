@@ -1,0 +1,18 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% block title %}{{ post.title }}{% endblock title %}
+{% block content %}
+    <article class="post-detail">
+        {% if post.image %}
+            <img src="{% static 'blog/images/'|add:post.image %}"
+                 alt="{{ post.title }}">
+        {% else %}
+            <div class="post-card__placeholder">Без обложки</div>
+        {% endif %}
+        <h1>{{ post.title }}</h1>
+        <p class="muted">{{ post.category.name }} · Автор: {{ post.author|default:"Аноним" }} · Просмотров: {{ post.views }} · Рейтинг: {{ post.rating }}</p>
+        <div class="post-detail__body">{{ post.text|linebreaks }}</div>
+        <p class="tags">{{ post.hash_tags|join:", " }}</p>
+        <a class="post-detail__back" href="{% url 'post_list' %}">обратно ко всем публикациям</a>
+    </article>
+{% endblock content %}

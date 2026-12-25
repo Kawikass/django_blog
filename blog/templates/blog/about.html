@@ -1,48 +1,27 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title }}</title>
-    <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
-</head>
-<body>
-    <main class="container">
-        <nav class="nav">
-            <div class="nav__links">
-                <a href="{% url 'home' %}">Главная</a>
-                <a href="{% url 'post_list' %}">Публикации</a>
-                <a href="{% url 'about' %}">О проекте</a>
-            </div>
-        </nav>
-
-        <section class="card">
-            <h1>{{ title }}</h1>
-            <p>{{ project_name }} — учебный блог на Django: маршруты, шаблоны, контекст и статика.</p>
-            <p>Автор: {{ author_name }}</p>
-
-            <h2>Технологии</h2>
-            <p>Бэкенд: {{ technologies.backend }}</p>
-            <p>Настройки: {{ technologies.config }}</p>
-            <p>Шаблоны: {{ technologies.templates }}</p>
-
-            <h2>Цели</h2>
-            <ul>
-                {% for goal in goals %}
-                    <li>{{ goal }}</li>
-                {% endfor %}
-            </ul>
-
-            <h2>Статус проекта</h2>
-            {% if status == "draft" %}
-                <span class="badge badge--closed">Черновик</span>
-            {% elif status == "beta" %}
-                <span class="badge badge--mid">Бета-версия</span>
-            {% else %}
-                <span class="badge badge--open">Проект открыт</span>
-            {% endif %}
-        </section>
-    </main>
-</body>
-</html>
+{% extends "blog/base.html" %}
+{% block title %}{{ title }}{% endblock title %}
+{% block content %}
+    <section class="card">
+        <h1>{{ title }}</h1>
+        <p>{{ project_name }} — учебный блог на Django: маршруты, шаблоны, контекст и статика.</p>
+        <p>Автор: {{ author_name }}</p>
+        <h2>Технологии</h2>
+        <p>Бэкенд: {{ technologies.backend }}</p>
+        <p>Настройки: {{ technologies.config }}</p>
+        <p>Шаблоны: {{ technologies.templates }}</p>
+        <h2>Цели</h2>
+        <ul>
+            {% for goal in goals %}
+                <li>{{ goal }}</li>
+            {% endfor %}
+        </ul>
+        <h2>Статус проекта</h2>
+        {% if status == "draft" %}
+            <span class="badge badge--closed">Черновик</span>
+        {% elif status == "beta" %}
+            <span class="badge badge--mid">Бета-версия</span>
+        {% else %}
+            <span class="badge badge--open">Проект открыт</span>
+        {% endif %}
+    </section>
+{% endblock content %}

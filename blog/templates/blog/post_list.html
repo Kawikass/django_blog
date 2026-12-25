@@ -1,57 +1,41 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title }}</title>
-    <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
-</head>
-<body>
-    <main class="container">
-        <nav class="nav">
-            <div class="nav__links">
-                <a href="{% url 'home' %}">Главная</a>
-                <a href="{% url 'post_list' %}">Публикации</a>
-                <a href="{% url 'about' %}">О проекте</a>
-            </div>
-        </nav>
+{% extends "blog/base.html" %}
+{% block title %}{{ title }}{% endblock title %}
+{% block content %}
+    <h1>{{ title }}</h1>
 
-        <h1>{{ title }}</h1>
-
-        <ul class="categories">
+    <form class="search-form" method="get" action="{% url 'post_list' %}">
+        <label for="q">Поиск</label>
+        <input type="search" id="q" name="q" value="{{ q }}" placeholder="Что искать?">
+        <fieldset class="search-cats">
+            <legend>Категории</legend>
+            <label><input type="radio" name="cat" value="" {% if not cat %}checked{% endif %}> Все категории</label>
             {% for category in categories %}
-                <li>{{ category.name }}</li>
+                <label><input type="radio" name="cat" value="{{ category.slug }}" {% if category.slug == cat %}checked{% endif %}> {{ category.name }}</label>
             {% endfor %}
-        </ul>
+        </fieldset>
+        <button type="submit" class="button">Найти</button>
+        <a href="{% url 'post_list' %}">Сбросить</a>
+    </form>
 
-        <section id="results" class="post-list">
-            {% for post in posts %}
-                <article class="post-card {% if post.rating == 3 %}post-card--featured{% endif %}">
-                    {% if post.image %}
-                        <img src="{% static 'blog/images/'|add:post.image %}" alt="{{ post.title }}">
-                    {% else %}
-                        <div class="post-card__placeholder">Без обложки</div>
-                    {% endif %}
+    <p class="muted">Найдено публикаций: {{ total_count|default:"0" }}</p>
 
-                    <p class="muted">#{{ forloop.counter }} · {{ post.category.name }}</p>
-                    <h2>{{ post.title }}</h2>
-                    <p>{{ post.description }}</p>
+    <section id="results" class="post-list">
+        {% for post in page_obj %}
+            {% include "blog/includes/post_card.html" %}
+        {% empty %}
+            <div class="empty-state">Нет публикаций для отображения.</div>
+        {% endfor %}
+    </section>
 
-                    {% if post.hash_tags %}
-                        <ul class="tags">
-                            {% for tag in post.hash_tags %}
-                                <li>{{ tag }}</li>
-                            {% endfor %}
-                        </ul>
-                    {% endif %}
-
-                    <p class="muted">Автор: {{ post.author }} · Просмотров: {{ post.views }} · Рейтинг: {{ post.rating }}</p>
-                </article>
-            {% empty %}
-                <div class="empty-state">Опубликованных записей пока нет — загляните чуть позже.</div>
-            {% endfor %}
-        </section>
-    </main>
-</body>
-</html>
+    {% if page_obj.has_other_pages %}
+    <nav class="pagination" aria-label="Страницы">
+        {% if page_obj.has_previous %}
+            <a class="pagination__link" href="{% querystring page=page_obj.previous_page_number %}">← Назад</a>
+        {% endif %}
+        <span class="pagination__current">Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a class="pagination__link" href="{% querystring page=page_obj.next_page_number %}">Вперёд →</a>
+        {% endif %}
+    </nav>
+    {% endif %}
+{% endblock content %}
